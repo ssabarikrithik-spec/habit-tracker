@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <span class="logo">Personal OS</span>
+    <div id="clock" class="clock">00:00</div>
+  </header>
+
+  <!-- MAIN LAYOUT: sidebar + content + right panel -->
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR: navigation -->
+    <nav class="sidebar">
+      <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+      <a href="#" class="nav-item" data-section="projects">Projects</a>
+      <a href="#" class="nav-item" data-section="ideas">Ideas</a>
+      <a href="#" class="nav-item" data-section="study">Study Log</a>
+      <a href="#" class="nav-item" data-section="routines">Routines</a>
+    </nav>
+
+    <!-- CENTER: main content changes based on nav -->
+    <main class="content" id="main-content">
+
+<section class="section" id="section-dashboard">
+
+  <!-- SCORE BAR -->
+  <div class="score-bar">
+    <div class="score-card" id="score-tasks">
+      <div class="score-num">0</div>
+      <div class="score-den">/ 0</div>
+      <div class="score-label">Tasks Today</div>
+    </div>
+    <div class="score-card" id="score-goals">
+      <div class="score-num">0</div>
+      <div class="score-den">/ 0</div>
+      <div class="score-label">Goals Done</div>
+    </div>
+    <div class="score-card" id="score-study">
+      <div class="score-num">0h</div>
+      <div class="score-den"></div>
+      <div class="score-label">Study Today</div>
+    </div>
+    <div class="score-card" id="score-projects">
+      <div class="score-num">0</div>
+      <div class="score-den"></div>
+      <div class="score-label">In Progress</div>
+    </div>
+  </div>
+
+  <div class="dash-tagline" id="dash-tagline">
+    without 1 the rest are just zeros.
+  </div>
+
+  <!-- TWO COLUMN LAYOUT -->
+  <div class="dash-grid">
+
+    <!-- LEFT: tasks + pomodoro -->
+    <div class="dash-left">
+
+      <!-- TODAY'S TASKS -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Today's Tasks</span>
+          <span id="task-count" class="task-count">0 / 0</span>
+        </div>
+        <div class="panel-body">
+          <ul id="task-list"></ul>
+          <div class="add-row">
+            <input type="text" id="task-input" placeholder="add a task..." autocomplete="off"/>
+            <button id="task-add-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POMODORO -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Pomodoro Timer</span>
+          <span id="pomo-sessions" class="task-count">0 sessions</span>
+        </div>
+        <div class="panel-body">
+          <div class="pomo-modes">
+            <button class="mode-btn active" data-mode="focus">Focus 25</button>
+            <button class="mode-btn" data-mode="short">Short Break 5</button>
+            <button class="mode-btn" data-mode="long">Long Break 15</button>
+          </div>
+          <div id="pomo-display" class="pomo-display">25:00</div>
+          <div class="pomo-progress-track">
+            <div id="pomo-bar" class="pomo-progress-bar" style="width:100%"></div>
+          </div>
+          <div class="pomo-controls">
+            <button id="pomo-start">Start</button>
+            <button id="pomo-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: heatmap -->
+    <div class="dash-right">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Study Consistency</span>
+        </div>
+        <div class="panel-body">
+          <div id="heatmap" class="heatmap"></div>
+          <div class="heatmap-legend">
+            <span style="color:var(--text-muted);font-size:10px">less</span>
+            <div class="legend-box" style="background:var(--bg3)"></div>
+            <div class="legend-box" style="background:#365314"></div>
+            <div class="legend-box" style="background:#4d7c0f"></div>
+            <div class="legend-box" style="background:#65a30d"></div>
+            <div class="legend-box" style="background:var(--green)"></div>
+            <span style="color:var(--text-muted);font-size:10px">more</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK LOG STUDY -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Quick Study Log</span>
+        </div>
+        <div class="panel-body">
+          <div class="study-add-row">
+            <input type="text" id="dash-subject" placeholder="subject..." autocomplete="off"/>
+            <input type="number" id="dash-hours" placeholder="hrs" min="0.5" max="12" step="0.5"/>
+            <button id="dash-log-btn">Log</button>
+          </div>
+          <div id="dash-study-today" style="font-size:11px;color:var(--text-muted);margin-top:4px"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="section" id="section-projects">
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Projects Board</span>
+      <span id="projects-count" class="task-count">0 projects</span>
+    </div>
+
+    <div class="panel-body">
+
+      <!-- add new project -->
+      <div class="add-row" style="margin-bottom: 16px">
+        <input
+          type="text"
+          id="project-input"
+          placeholder="new project name..."
+          autocomplete="off"
+        />
+        <button id="project-add-btn">Add</button>
+      </div>
+
+      <!-- kanban columns -->
+      <div class="kanban">
+
+        <div class="kanban-col">
+          <div class="kanban-col-header idea">💡 Idea</div>
+          <ul class="kanban-list" id="col-idea"></ul>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header inprogress">⚡ In Progress</div>
+          <ul class="kanban-list" id="col-inprogress"></ul>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header brainstorm">🧠 Brainstorm</div>
+          <ul class="kanban-list" id="col-brainstorm"></ul>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-col-header done">✅ Done</div>
+          <ul class="kanban-list" id="col-done"></ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STUDY LOG SECTION -->
+<section class="section" id="section-study">
+
+  <div class="panel">
+    <div class="panel-header">
+      <span class="panel-title">Study Log</span>
+      <span id="study-today" class="task-count">0h today</span>
+    </div>
+
+    <div class="panel-body">
+
+      <!-- log a session -->
+      <div class="study-add-row">
+        <input
+          type="text"
+          id="study-subject"
+          placeholder="subject (e.g. DSA)"
+          autocomplete="off"
+        />
+        <input
+          type="number"
+          id="study-hours"
+          placeholder="hrs"
+          min="0.5"
+          max="12"
+          step="0.5"
+        />
+        <button id="study-add-btn">Log</button>
+      </div>
+
+      <!-- subject totals — visual bars -->
+      <div id="study-bars" class="study-bars"></div>
+
+      <!-- full history -->
+      <div class="study-history-header">
+        <span class="panel-title">History</span>
+      </div>
+      <ul id="study-history" class="study-history"></ul>
+
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+    <!-- RIGHT PANEL: always visible -->
+    <aside class="right-panel">
+
+  <!-- WEEKLY GOALS -->
+  <div class="right-section">
+    <div class="right-header">
+      <span class="panel-title">Weekly Goals 🎯</span>
+      <span id="goals-count" class="task-count">0 / 0</span>
+    </div>
+
+    <!-- progress bar -->
+    <div class="pomo-progress-track" style="margin: 10px 0">
+      <div id="goals-bar" class="pomo-progress-bar" style="width:0%">
+      </div>
+    </div>
+
+    <!-- goals list -->
+    <ul id="goals-list"></ul>
+
+    <!-- add goal -->
+    <div class="add-row" style="margin-top:10px">
+      <input
+        type="text"
+        id="goal-input"
+        placeholder="add a goal..."
+        autocomplete="off"
+      />
+      <button id="goal-add-btn">+</button>
+    </div>
+  </div>
+
+  <!-- MOTIVATIONAL QUOTE -->
+  <div class="right-section" style="margin-top: 20px">
+    <div class="panel-title" style="margin-bottom: 8px">Mindset 💭</div>
+    <p id="quote-text" class="quote-text"></p>
+  </div>
+
+  <!-- WEEKLY RESET COUNTDOWN -->
+  <div class="right-section week-reset" id="week-reset">
+    ⏳ resets in 7d 0h 0m
+  </div>
+
+</aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
